@@ -1,37 +1,35 @@
+# 🌿 ESP32 Smart Irrigation System with Telegram Bot
 
-This directory is intended for project header files.
+An automated IoT solution for plant care. This system monitors soil moisture and water levels in real-time, providing both automated watering and manual remote control via a Telegram interface.
 
-A header file is a file containing C declarations and macro definitions
-to be shared between several project source files. You request the use of a
-header file in your project source file (C, C++, etc) located in `src` folder
-by including it, with the C preprocessing directive `#include'.
+## 🚀 Key Features
+- **Automated Irrigation:** Automatically triggers the pump when soil moisture drops below 30%.
+- **Telegram Control:** Remote manual watering and real-time status updates using `/water` and `/status` commands.
+- **Safety Protocol:** Ultrasonic water level monitoring to prevent the pump from running dry.
+- **Visual Feedback:** 4-LED status indicator for local system health monitoring.
+- **Reliable Logic:** Advanced GPIO state management to prevent relay flickering on ESP32.
 
-```src/main.c
+## 🛠 Hardware Used
+- **ESP32** DevKit V1
+- **Capacitive Soil Moisture Sensor**
+- **HC-SR04** Ultrasonic Sensor
+- **5V Relay Module** (Low Level Trigger)
+- **5V Water Pump**
+- **External 5V 2A Power Supply**
 
-#include "header.h"
+## 🔌 Circuit Connections
+- **Soil Sensor:** Analog Pin 34
+- **Ultrasonic Sensor:** Trig (Pin 5), Echo (Pin 17)
+- **Relay (Motor):** Digital Pin 15
+- **LED Indicators:** Pins 18, 19, 21, 22
 
-int main (void)
-{
- ...
-}
-```
+## 📦 Installation & Setup
+1. Clone this repository.
+2. Install the following libraries in your Arduino IDE:
+   - `UniversalTelegramBot`
+   - `ArduinoJson`
+3. Configure your `ssid`, `password`, and `BOTtoken` in the source code.
+4. Set your Telegram Chat ID by sending a message to the bot after startup.
 
-Including a header file produces the same results as copying the header file
-into each source file that needs it. Such copying would be time-consuming
-and error-prone. With a header file, the related declarations appear
-in only one place. If they need to be changed, they can be changed in one
-place, and programs that include the header file will automatically use the
-new version when next recompiled. The header file eliminates the labor of
-finding and changing all the copies as well as the risk that a failure to
-find one copy will result in inconsistencies within a program.
-
-In C, the convention is to give header files names that end with `.h'.
-
-Read more about using header files in official GCC documentation:
-
-* Include Syntax
-* Include Operation
-* Once-Only Headers
-* Computed Includes
-
-https://gcc.gnu.org/onlinedocs/cpp/Header-Files.html
+## 📝 License
+This project is licensed under the MIT License - feel free to use and modify!
